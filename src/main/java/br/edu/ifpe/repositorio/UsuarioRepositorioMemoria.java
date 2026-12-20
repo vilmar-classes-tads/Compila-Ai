@@ -11,23 +11,24 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
-public final class UsuarioRepositorioMemoria {
+public final class UsuarioRepositorioMemoria implements UsuarioRepositorio {
 
-    private static final Map<String, Usuario> POR_CPF = new HashMap<>();
-    private static final Map<String, Usuario> POR_EMAIL = new HashMap<>();
-    private static final AtomicLong SEQUENCIA = new AtomicLong(1);
+    private static final UsuarioRepositorioMemoria INSTANCIA = new UsuarioRepositorioMemoria();
 
-    private UsuarioRepositorioMemoria() {
+    private final Map<String, Usuario> porCpf = new HashMap<>();
+    private final Map<String, Usuario> porEmail = new HashMap<>();
+    private final AtomicLong sequencia = new AtomicLong(1);
+
+    public UsuarioRepositorioMemoria() {
     }
 
-    public static Usuario salvar(Usuario usuario) {
-        POR_CPF.put(CpfUtil.normalizar(usuario.getCpf()), usuario);
-        POR_EMAIL.put(normalizarEmail(usuario.getEmailInstitucional()), usuario);
-        return usuario;
+    public static UsuarioRepositorioMemoria getInstancia() {
+        return INSTANCIA;
     }
 
-    public static Usuario criarComId(Usuario usuarioSemId) {
-        Long id = SEQUENCIA.getAndIncrement();
+    @Override
+    public Usuario criarComId(Usuario usuarioSemId) {
+        Long id = sequencia.getAndIncrement();
         Usuario usuario = new Usuario(
                 id,
                 usuarioSemId.getNomeCompleto(),
@@ -45,16 +46,32 @@ public final class UsuarioRepositorioMemoria {
         return salvar(usuario);
     }
 
-    public static Optional<Usuario> buscarPorCpf(String cpf) {
-        return Optional.ofNullable(POR_CPF.get(CpfUtil.normalizar(cpf)));
+    @Override
+    public Optional<Usuario> buscarPorCpf(String cpf) {
+        return Optional.ofNullable(porCpf.get(CpfUtil.normalizar(cpf)));
     }
 
-    public static Optional<Usuario> buscarPorEmail(String email) {
-        return Optional.ofNullable(POR_EMAIL.get(normalizarEmail(email)));
+    @Override
+    public Optional<Usuario> buscarPorEmail(String email) {
+        return Optional.ofNullable(porEmail.get(normalizarEmail(email)));
     }
 
-    public static List<Usuario> listarTodos() {
-        return Collections.unmodifiableList(new ArrayList<>(POR_CPF.values()));
+    @Override
+    public List<Usuario> listarTodos() {
+        return Collections.unmodifiableList(new ArrayList<>(porCpf.values()));
+    }
+
+    @Override
+    public void limpar() {
+        porCpf.clear();
+        porEmail.clear();
+        sequencia.set(1);
+    }
+
+    private Usuario salvar(Usuario usuario) {
+        porCpf.put(CpfUtil.normalizar(usuario.getCpf()), usuario);
+        porEmail.put(normalizarEmail(usuario.getEmailInstitucional()), usuario);
+        return usuario;
     }
 
     private static String normalizarEmail(String email) {

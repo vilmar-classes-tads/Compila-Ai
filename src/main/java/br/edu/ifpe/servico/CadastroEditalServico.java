@@ -1,12 +1,23 @@
 package br.edu.ifpe.servico;
 
 import br.edu.ifpe.dominio.Edital;
+import br.edu.ifpe.repositorio.EditalRepositorio;
 import br.edu.ifpe.repositorio.EditalRepositorioMemoria;
 
 import java.time.LocalDate;
 import java.util.List;
 
 public class CadastroEditalServico {
+
+    private final EditalRepositorio editalRepositorio;
+
+    public CadastroEditalServico() {
+        this(EditalRepositorioMemoria.getInstancia());
+    }
+
+    public CadastroEditalServico(EditalRepositorio editalRepositorio) {
+        this.editalRepositorio = editalRepositorio;
+    }
 
     public Edital cadastrar(
             String titulo,
@@ -30,11 +41,11 @@ public class CadastroEditalServico {
                 dataFimAvaliacao
         );
 
-        return EditalRepositorioMemoria.criarComId(edital);
+        return editalRepositorio.criarComId(edital);
     }
 
     public List<Edital> listarTodos() {
-        return EditalRepositorioMemoria.listarTodos();
+        return editalRepositorio.listarTodos();
     }
 
     public Edital editar(
@@ -64,7 +75,7 @@ public class CadastroEditalServico {
                 dataFimAvaliacao
         );
 
-        return EditalRepositorioMemoria.atualizar(editalAtualizado);
+        return editalRepositorio.atualizar(editalAtualizado);
     }
 
     private void validarCampos(
