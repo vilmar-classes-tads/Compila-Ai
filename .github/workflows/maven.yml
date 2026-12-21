@@ -26,8 +26,11 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: Compilar e Gerar o pacote (JAR) com o Maven
-      run: mvn clean package -DskipTests
+    - name: Compilar e executar todos os testes
+      run: mvn clean test
+
+    - name: Gerar o pacote (JAR) sem repetir os testes
+      run: mvn package -DskipTests
 
     - name: Construir a Imagem Docker
       run: docker build -t sistema-editais:latest .
