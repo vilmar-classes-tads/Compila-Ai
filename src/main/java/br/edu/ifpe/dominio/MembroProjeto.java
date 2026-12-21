@@ -9,12 +9,19 @@ public class MembroProjeto {
 
     private final Long id;
     private final String nome;
+    private final String cpf;
+    private final String funcao;
+    private final int cargaHoraria;
     private final TipoVinculo tipoVinculo;
     private final List<PlanoTrabalho> planos = new ArrayList<>();
 
-    public MembroProjeto(Long id, String nome, TipoVinculo tipoVinculo) {
+    public MembroProjeto(Long id, String nome, String cpf, String funcao,
+                         int cargaHoraria, TipoVinculo tipoVinculo) {
         this.id = id;
         this.nome = nome;
+        this.cpf = cpf;
+        this.funcao = funcao;
+        this.cargaHoraria = cargaHoraria;
         this.tipoVinculo = tipoVinculo;
     }
 
@@ -24,6 +31,18 @@ public class MembroProjeto {
 
     public String getNome() {
         return nome;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    public String getFuncao() {
+        return funcao;
+    }
+
+    public int getCargaHoraria() {
+        return cargaHoraria;
     }
 
     public TipoVinculo getTipoVinculo() {
