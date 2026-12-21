@@ -1,7 +1,6 @@
 package br.edu.ifpe.servico;
 
 import br.edu.ifpe.dominio.DadosProjeto;
-import br.edu.ifpe.dominio.Edital;
 import br.edu.ifpe.dominio.FiltrosProjeto;
 import br.edu.ifpe.dominio.Ods;
 import br.edu.ifpe.dominio.Perfil;
@@ -12,7 +11,6 @@ import br.edu.ifpe.repositorio.ProjetoRepositorioMemoria;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
