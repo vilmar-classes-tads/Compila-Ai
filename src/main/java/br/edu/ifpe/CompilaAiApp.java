@@ -158,7 +158,7 @@ public final class CompilaAiApp {
             SubmissaoProjetoServico servico,
             Projeto rascunho,
             Projeto submetido) {
-        Usuario admin = UsuarioRepositorioMemoria.criarComId(new Usuario(
+        Usuario admin = UsuarioRepositorioMemoria.getInstancia().criarComId(new Usuario(
                 null,
                 "Admin Geral",
                 "11122233344",
@@ -174,7 +174,7 @@ public final class CompilaAiApp {
                 EnumSet.of(Perfil.ADMIN_GERAL)));
 
         System.out.println("[Admin] Listagem de projetos (" + admin.getNomeCompleto() + "):");
-        servico.listarProjetos(admin, null, null, null).forEach(projeto ->
+        servico.listarProjetos(admin, null, null, null, null).forEach(projeto ->
                 System.out.println("  #" + projeto.getId()
                         + " " + projeto.getTitulo()
                         + " [" + projeto.getStatus() + "]"));

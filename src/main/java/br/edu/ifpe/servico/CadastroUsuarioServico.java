@@ -6,6 +6,7 @@ import br.edu.ifpe.dominio.Usuario;
 import br.edu.ifpe.dominio.excecao.CpfJaCadastradoException;
 import br.edu.ifpe.dominio.excecao.EmailJaCadastradoException;
 import br.edu.ifpe.dominio.excecao.ValidacaoCadastroException;
+import br.edu.ifpe.repositorio.UsuarioRepositorio;
 import br.edu.ifpe.repositorio.UsuarioRepositorioMemoria;
 import br.edu.ifpe.util.CpfUtil;
 import br.edu.ifpe.util.SenhaUtil;
@@ -18,6 +19,16 @@ public class CadastroUsuarioServico {
     private static final int TAMANHO_MINIMO_SENHA = 6;
     private static final Set<Perfil> PERFIS_PADRAO =
             EnumSet.of(Perfil.COORDENADOR, Perfil.AVALIADOR);
+
+    private final UsuarioRepositorio usuarioRepositorio;
+
+    public CadastroUsuarioServico() {
+        this(UsuarioRepositorioMemoria.getInstancia());
+    }
+
+    public CadastroUsuarioServico(UsuarioRepositorio usuarioRepositorio) {
+        this.usuarioRepositorio = usuarioRepositorio;
+    }
 
     public Usuario cadastrar(DadosCadastroUsuario dados) {
         validarCamposObrigatorios(dados);
@@ -40,7 +51,7 @@ public class CadastroUsuarioServico {
                 dados.telefone() != null ? dados.telefone().trim() : null,
                 PERFIS_PADRAO);
 
-        return UsuarioRepositorioMemoria.criarComId(usuario);
+        return usuarioRepositorio.criarComId(usuario);
     }
 
     private void validarCamposObrigatorios(DadosCadastroUsuario dados) {
@@ -64,10 +75,10 @@ public class CadastroUsuarioServico {
     }
 
     private void validarUnicidade(String cpf, String email) {
-        if (UsuarioRepositorioMemoria.buscarPorCpf(cpf).isPresent()) {
+        if (usuarioRepositorio.buscarPorCpf(cpf).isPresent()) {
             throw new CpfJaCadastradoException(cpf);
         }
-        if (UsuarioRepositorioMemoria.buscarPorEmail(email).isPresent()) {
+        if (usuarioRepositorio.buscarPorEmail(email).isPresent()) {
             throw new EmailJaCadastradoException(email);
         }
     }

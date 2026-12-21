@@ -7,21 +7,23 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
-public final class EditalRepositorioMemoria {
+public final class EditalRepositorioMemoria implements EditalRepositorio {
 
-    private static final List<Edital> EDITAIS = new ArrayList<>();
-    private static final AtomicLong SEQUENCIA = new AtomicLong(1);
+    private static final EditalRepositorioMemoria INSTANCIA = new EditalRepositorioMemoria();
 
-    private EditalRepositorioMemoria() {
+    private final List<Edital> editais = new ArrayList<>();
+    private final AtomicLong sequencia = new AtomicLong(1);
+
+    public EditalRepositorioMemoria() {
     }
 
-    public static Edital salvar(Edital edital) {
-        EDITAIS.add(edital);
-        return edital;
+    public static EditalRepositorioMemoria getInstancia() {
+        return INSTANCIA;
     }
 
-    public static Edital criarComId(Edital editalSemId) {
-        Long id = SEQUENCIA.getAndIncrement();
+    @Override
+    public Edital criarComId(Edital editalSemId) {
+        Long id = sequencia.getAndIncrement();
         Edital edital = new Edital(
                 id,
                 editalSemId.getTitulo(),
@@ -32,20 +34,29 @@ public final class EditalRepositorioMemoria {
                 editalSemId.getDataInicioAvaliacao(),
                 editalSemId.getDataFimAvaliacao()
         );
-        return salvar(edital);
+        editais.add(edital);
+        return edital;
     }
 
-    public static List<Edital> listarTodos() {
-        return Collections.unmodifiableList(new ArrayList<>(EDITAIS));
+    @Override
+    public List<Edital> listarTodos() {
+        return Collections.unmodifiableList(new ArrayList<>(editais));
     }
 
-    public static Edital atualizar(Edital editalAtualizado) {
-        for (int i = 0; i < EDITAIS.size(); i++) {
-            if (EDITAIS.get(i).getId().equals(editalAtualizado.getId())) {
-                EDITAIS.set(i, editalAtualizado);
+    @Override
+    public Edital atualizar(Edital editalAtualizado) {
+        for (int i = 0; i < editais.size(); i++) {
+            if (editais.get(i).getId().equals(editalAtualizado.getId())) {
+                editais.set(i, editalAtualizado);
                 return editalAtualizado;
             }
         }
         throw new IllegalArgumentException("Edital não encontrado para atualização.");
+    }
+
+    @Override
+    public void limpar() {
+        editais.clear();
+        sequencia.set(1);
     }
 }
