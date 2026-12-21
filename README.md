@@ -17,6 +17,7 @@
 ![GitHub Last Commit](https://img.shields.io/github/last-commit/vilmar-classes-tads/Compila-Ai?style=flat-square&color=14b8a6)
 
 [📚 Wiki](https://github.com/vilmar-classes-tads/Compila-Ai/wiki) •
+[📊 Matriz de cobertura](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/Matriz-de-Cobertura) •
 [📋 Issues](https://github.com/vilmar-classes-tads/Compila-Ai/issues) •
 [🔀 Pull Requests](https://github.com/vilmar-classes-tads/Compila-Ai/pulls) •
 [⚙️ Actions](https://github.com/vilmar-classes-tads/Compila-Ai/actions) •
@@ -131,17 +132,17 @@ docker run --rm -it compila-ai
 
 ## 🧪 Testes de Software
 
-A documentação dos casos de teste está organizada na [Wiki do projeto](https://github.com/vilmar-classes-tads/Compila-Ai/wiki), permitindo a rastreabilidade entre os requisitos e os respectivos cenários de teste.
+A documentação dos casos de teste está na [Wiki do projeto](https://github.com/vilmar-classes-tads/Compila-Ai/wiki): cada cenário tem página própria (`CT-001` a `CT-040`), com índices por funcionalidade e a [matriz de cobertura](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/Matriz-de-Cobertura).
 
-### Casos de Teste
+**40 casos · 77 execuções previstas · 5 funcionalidades**
 
-| ID | Funcionalidade | Cenário | Documentação |
-| :---: | :--- | :--- | :---: |
-| CT-01 | Cadastro de usuários | Cadastro com senha no limite mínimo permitido. | [Acessar](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Cadastro-de-Usuarios) |
-| CT-02 | Gerenciamento de editais | Cadastro de edital com período de submissão inválido. | [Acessar](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Gerenciamento-de-Editais) |
-| CT-03 | Submissão de projetos | Submissão de projeto com dados válidos. | [Acessar](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Submissao-de-Projetos) |
-| CT-04 | Gerenciamento de membros | Validação do limite máximo de planos de trabalho. | [Acessar](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Gerenciamento-de-Membros) |
-| CT-05 | Listagem administrativa | Restrição da visualização de projetos por campus. | [Acessar](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Listagem-de-Projetos) |
+| Funcionalidade | Issue | Casos | Documentação |
+| :--- | :---: | ---: | :--- |
+| Cadastro de usuários | [#1](https://github.com/vilmar-classes-tads/Compila-Ai/issues/1) | 7 | [CT-001 a CT-007](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Cadastro-de-Usuarios) |
+| Gerenciamento de editais | [#2](https://github.com/vilmar-classes-tads/Compila-Ai/issues/2) | 8 | [CT-008 a CT-015](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Gerenciamento-de-Editais) |
+| Submissão de projetos | [#3](https://github.com/vilmar-classes-tads/Compila-Ai/issues/3) | 10 | [CT-016 a CT-025](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Submissao-de-Projetos) |
+| Membros e planos de trabalho | [#4](https://github.com/vilmar-classes-tads/Compila-Ai/issues/4) | 6 | [CT-026 a CT-031](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Gerenciamento-de-Membros) |
+| Listagem administrativa | [#5](https://github.com/vilmar-classes-tads/Compila-Ai/issues/5) | 9 | [CT-032 a CT-040](https://github.com/vilmar-classes-tads/Compila-Ai/wiki/CT-Listagem-de-Projetos) |
 
 ### Técnicas de Teste
 
