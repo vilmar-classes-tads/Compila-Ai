@@ -1,12 +1,15 @@
 package br.edu.ifpe.servico;
 
 import br.edu.ifpe.dominio.DadosProjeto;
+import br.edu.ifpe.dominio.Edital;
 import br.edu.ifpe.dominio.Ods;
 import br.edu.ifpe.dominio.Projeto;
 import br.edu.ifpe.dominio.StatusProjeto;
+import br.edu.ifpe.dominio.excecao.EditalEncerradoException;
 import br.edu.ifpe.dominio.excecao.ProjetoNaoEditavelException;
 import br.edu.ifpe.repositorio.ProjetoRepositorioMemoria;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class SubmissaoProjetoServico {
@@ -20,6 +23,16 @@ public class SubmissaoProjetoServico {
         validarDadosBasicos(dados);
         validarSubmissao(dados);
         return ProjetoRepositorioMemoria.criarComId(montar(null, dados, StatusProjeto.SUBMETIDO));
+    }
+
+    public Projeto submeter(DadosProjeto dados, Edital edital) {
+        if (edital == null) {
+            throw new IllegalArgumentException("O edital é obrigatório.");
+        }
+        if (editalEstaEncerrado(edital)) {
+            throw new EditalEncerradoException();
+        }
+        return submeter(dados);
     }
 
     public Projeto editar(Long id, DadosProjeto dados) {
@@ -49,6 +62,11 @@ public class SubmissaoProjetoServico {
 
     public List<Projeto> listarTodos() {
         return ProjetoRepositorioMemoria.listarTodos();
+    }
+
+    private boolean editalEstaEncerrado(Edital edital) {
+        return edital.getDataFimSubmissao() != null
+                && edital.getDataFimSubmissao().isBefore(LocalDate.now());
     }
 
     private void garantirEditavel(Projeto projeto) {
