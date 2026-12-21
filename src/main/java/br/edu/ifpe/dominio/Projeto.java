@@ -17,6 +17,7 @@ public class Projeto {
     private final Set<Ods> ods;
     private final boolean aceiteTermoCompromisso;
     private final StatusProjeto status;
+    private final String edital;
 
     public Projeto(
             Long id,
@@ -28,7 +29,8 @@ public class Projeto {
             String campus,
             Set<Ods> ods,
             boolean aceiteTermoCompromisso,
-            StatusProjeto status) {
+            StatusProjeto status,
+            String edital) {
         this.id = id;
         this.titulo = titulo;
         this.resumo = resumo;
@@ -39,66 +41,33 @@ public class Projeto {
         this.ods = ods == null ? Set.of() : Set.copyOf(ods);
         this.aceiteTermoCompromisso = aceiteTermoCompromisso;
         this.status = status;
+        this.edital = edital;
     }
 
     public boolean isEditavel() {
         return status == StatusProjeto.RASCUNHO || status == StatusProjeto.CORRECAO;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public String getResumo() {
-        return resumo;
-    }
-
-    public List<String> getPalavrasChave() {
-        return Collections.unmodifiableList(palavrasChave);
-    }
-
-    public String getPublicoAlvo() {
-        return publicoAlvo;
-    }
-
-    public String getAreaTematica() {
-        return areaTematica;
-    }
-
-    public String getCampus() {
-        return campus;
-    }
-
-    public Set<Ods> getOds() {
-        return Collections.unmodifiableSet(ods);
-    }
-
-    public boolean isAceiteTermoCompromisso() {
-        return aceiteTermoCompromisso;
-    }
-
-    public StatusProjeto getStatus() {
-        return status;
-    }
+    public Long getId() { return id; }
+    public String getTitulo() { return titulo; }
+    public String getResumo() { return resumo; }
+    public List<String> getPalavrasChave() { return Collections.unmodifiableList(palavrasChave); }
+    public String getPublicoAlvo() { return publicoAlvo; }
+    public String getAreaTematica() { return areaTematica; }
+    public String getCampus() { return campus; }
+    public Set<Ods> getOds() { return Collections.unmodifiableSet(ods); }
+    public boolean isAceiteTermoCompromisso() { return aceiteTermoCompromisso; }
+    public StatusProjeto getStatus() { return status; }
+    public String getEdital() { return edital; }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
         Projeto projeto = (Projeto) o;
         return Objects.equals(id, projeto.id);
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(id);
-    }
+    public int hashCode() { return Objects.hash(id); }
 }

@@ -112,7 +112,8 @@ public class SubmissaoProjetoServico {
                 dados.campus().trim(),
                 dados.ods(),
                 dados.aceiteTermoCompromisso(),
-                status);
+                status,
+                dados.edital());
     }
 
     private boolean isBlank(String valor) {

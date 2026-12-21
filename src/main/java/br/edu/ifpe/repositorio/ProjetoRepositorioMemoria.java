@@ -43,6 +43,10 @@ public final class ProjetoRepositorioMemoria {
         return Collections.unmodifiableList(new ArrayList<>(PROJETOS));
     }
 
+    public static void limpar() {
+        PROJETOS.clear();
+    }
+
     private static Projeto copiarComId(Long id, Projeto origem) {
         return new Projeto(
                 id,
@@ -54,6 +58,7 @@ public final class ProjetoRepositorioMemoria {
                 origem.getCampus(),
                 origem.getOds(),
                 origem.isAceiteTermoCompromisso(),
-                origem.getStatus());
+                origem.getStatus(),
+                origem.getEdital());
     }
 }

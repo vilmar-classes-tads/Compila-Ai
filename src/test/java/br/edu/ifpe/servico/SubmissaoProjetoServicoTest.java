@@ -19,7 +19,7 @@ class SubmissaoProjetoServicoTest {
         return new DadosProjeto(
                 "Projeto X", "Resumo", List.of("java"),
                 "Estudantes", "Tecnologia", "Recife",
-                Set.of(Ods.ODS_4), true);
+                Set.of(Ods.ODS_4), true, "Edital 2026");
     }
 
     private Edital editalComFimEm(LocalDate fimSubmissao) {

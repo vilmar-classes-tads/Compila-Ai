@@ -11,5 +11,6 @@ public record DadosProjeto(
         String areaTematica,
         String campus,
         Set<Ods> ods,
-        boolean aceiteTermoCompromisso) {
+        boolean aceiteTermoCompromisso,
+        String edital) {
 }
