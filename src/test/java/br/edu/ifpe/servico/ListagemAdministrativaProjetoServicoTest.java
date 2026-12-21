@@ -1,6 +1,7 @@
 package br.edu.ifpe.servico;
 
 import br.edu.ifpe.dominio.DadosProjeto;
+import br.edu.ifpe.dominio.Edital;
 import br.edu.ifpe.dominio.FiltrosProjeto;
 import br.edu.ifpe.dominio.Ods;
 import br.edu.ifpe.dominio.Perfil;
@@ -11,6 +12,7 @@ import br.edu.ifpe.repositorio.ProjetoRepositorioMemoria;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
@@ -23,9 +25,13 @@ class ListagemAdministrativaProjetoServicoTest {
         ProjetoRepositorioMemoria.limpar();
     }
 
-    private DadosProjeto dados(String titulo, String campus) {
+    private DadosProjeto dados(String titulo, String campus, String edital) {
         return new DadosProjeto(titulo, "Resumo", List.of("java"),
-                "Estudantes", "Tecnologia", campus, Set.of(Ods.ODS_4), true);
+                "Estudantes", "Tecnologia", campus, Set.of(Ods.ODS_4), true, edital);
+    }
+
+    private DadosProjeto dados(String titulo, String campus) {
+        return dados(titulo, campus, "Edital 2026");
     }
 
     private Usuario usuario(Long id, String nome, Perfil perfil, String campus) {
@@ -98,6 +104,22 @@ class ListagemAdministrativaProjetoServicoTest {
     }
 
     @Test
+    void adminGeralFiltraPorEdital() {
+        SubmissaoProjetoServico submissao = new SubmissaoProjetoServico();
+        submissao.submeter(dados("Projeto A", "Recife", "Edital 2026"));
+        submissao.submeter(dados("Projeto B", "Recife", "Edital 2027"));
+
+        ListagemAdministrativaProjetoServico servico = new ListagemAdministrativaProjetoServico();
+        Usuario admin = usuario(1L, "Admin", Perfil.ADMIN_GERAL, null);
+        FiltrosProjeto filtros = new FiltrosProjeto("Edital 2026", null, null, null);
+
+        List<Projeto> projetos = servico.listar(admin, filtros);
+
+        assertEquals(1, projetos.size());
+        assertEquals("Edital 2026", projetos.get(0).getEdital());
+    }
+
+    @Test
     void usuarioComumNaoPodeListar() {
         ListagemAdministrativaProjetoServico servico = new ListagemAdministrativaProjetoServico();
         Usuario comum = usuario(3L, "Comum", Perfil.AVALIADOR, "Recife");
@@ -109,10 +131,10 @@ class ListagemAdministrativaProjetoServicoTest {
     void diretorVeApenasStatusDaSuaEtapa() {
         ProjetoRepositorioMemoria.criarComId(new Projeto(
                 1L, "Projeto A", "Resumo", List.of("java"), "Estudantes",
-                "Tecnologia", "Recife", Set.of(Ods.ODS_4), true, StatusProjeto.APROVADO));
+                "Tecnologia", "Recife", Set.of(Ods.ODS_4), true, StatusProjeto.APROVADO, "Edital 2026"));
         ProjetoRepositorioMemoria.criarComId(new Projeto(
                 2L, "Projeto B", "Resumo", List.of("java"), "Estudantes",
-                "Tecnologia", "Recife", Set.of(Ods.ODS_4), true, StatusProjeto.SUBMETIDO));
+                "Tecnologia", "Recife", Set.of(Ods.ODS_4), true, StatusProjeto.SUBMETIDO, "Edital 2026"));
 
         ListagemAdministrativaProjetoServico servico = new ListagemAdministrativaProjetoServico();
         Usuario diretor = usuario(4L, "Diretor", Perfil.DIRETOR, "Recife");

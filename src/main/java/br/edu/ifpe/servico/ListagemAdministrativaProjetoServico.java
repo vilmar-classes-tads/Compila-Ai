@@ -49,6 +49,8 @@ public class ListagemAdministrativaProjetoServico {
             return projetos;
         }
         return projetos.stream()
+                .filter(p -> filtros.edital() == null
+                        || p.getEdital() != null && p.getEdital().equals(filtros.edital()))
                 .filter(p -> filtros.campus() == null
                         || p.getCampus().equals(filtros.campus()))
                 .filter(p -> filtros.areaTematica() == null

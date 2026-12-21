@@ -58,6 +58,7 @@ public final class ProjetoRepositorioMemoria {
                 origem.getCampus(),
                 origem.getOds(),
                 origem.isAceiteTermoCompromisso(),
-                origem.getStatus());
+                origem.getStatus(),
+                origem.getEdital());
     }
 }
